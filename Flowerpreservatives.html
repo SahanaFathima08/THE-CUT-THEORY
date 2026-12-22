@@ -1,0 +1,935 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Flora — Flower Preservative</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --bg: #f8f4ed;
+    --surface: #fffdf8;
+    --ink: #382a2d;
+    --muted: #796c6c;
+    --wine: #672d40;
+    --rose: #e8c6c7;
+    --line: #ded3c9;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Manrope', sans-serif;
+    line-height: 1.7;
+    transition: background .3s, color .3s;
+}
+
+body.dark {
+    --bg: #20191d;
+    --surface: #30252a;
+    --ink: #f6e9df;
+    --muted: #c6b5b8;
+    --wine: #edb9c8;
+    --rose: #593c49;
+    --line: #55434b;
+}
+
+h1, h2, h3, .logo {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-weight: 600;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 7%;
+    background: var(--bg);
+    border-bottom: 1px solid var(--line);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    font-size: 38px;
+    font-style: italic;
+    color: var(--wine);
+    line-height: 1;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.nav-links a {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.nav-links a:hover {
+    color: var(--wine);
+    text-decoration: underline;
+    text-underline-offset: 5px;
+}
+
+.theme-btn {
+    background: transparent;
+    color: var(--ink);
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    width: 38px;
+    height: 38px;
+    font-size: 20px;
+}
+
+/* HERO */
+
+.hero {
+    min-height: 78vh;
+    display: flex;
+    align-items: center;
+    position: relative;
+    padding: 70px 8%;
+    color: #fff8ef;
+    background:
+    linear-gradient(90deg,
+    rgba(34,19,24,.87),
+    rgba(34,19,24,.48),
+    rgba(34,19,24,.08)),
+    url("https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=2000&q=90")
+    center/cover;
+}
+
+.hero-content {
+    max-width: 720px;
+    animation: appear 1s ease;
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.eyebrow {
+    font-size: 11px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    font-weight: 700;
+}
+
+.hero h1 {
+    font-size: clamp(64px, 9vw, 130px);
+    line-height: .9;
+    letter-spacing: -4px;
+    margin: 25px 0;
+}
+
+.hero h1 em {
+    color: #efc6cb;
+    font-weight: 400;
+}
+
+.hero p {
+    max-width: 420px;
+    font-size: 16px;
+    color: #f0e4df;
+    margin-bottom: 30px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 13px 28px;
+    background: #f8f4ed;
+    color: #512d39;
+    border-radius: 40px;
+    font-size: 13px;
+    font-weight: 700;
+    transition: .3s;
+}
+
+.btn:hover {
+    background: #e8c6c7;
+    transform: translateY(-3px);
+}
+
+.hero-caption {
+    position: absolute;
+    bottom: 25px;
+    right: 5%;
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+/* GENERAL */
+
+section {
+    padding: 85px 8%;
+    scroll-margin-top: 75px;
+}
+
+.label {
+    color: var(--wine);
+    font-size: 11px;
+    letter-spacing: 3px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+h2 {
+    font-size: clamp(38px, 5vw, 66px);
+    line-height: 1.05;
+    margin: 12px 0 20px;
+}
+
+p {
+    color: var(--muted);
+}
+
+.section-heading {
+    text-align: center;
+    max-width: 650px;
+    margin: 0 auto 40px;
+}
+
+/* ABOUT */
+
+.about {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    align-items: center;
+    gap: 7%;
+}
+
+.about-photo {
+    position: relative;
+}
+
+.about-photo img {
+    width: 100%;
+    height: 430px;
+    object-fit: cover;
+    border-radius: 48% 48% 8px 8px;
+    display: block;
+}
+
+.photo-note {
+    margin-top: 12px;
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-size: 13px;
+    text-align: center;
+    color: var(--muted);
+}
+
+.quote {
+    border-left: 2px solid var(--wine);
+    padding: 8px 20px;
+    margin-top: 24px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 25px;
+    font-style: italic;
+}
+
+/* INGREDIENTS */
+
+.ingredients {
+    background: var(--rose);
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    overflow: hidden;
+    transition: transform .3s, box-shadow .3s;
+}
+
+.card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 12px 30px #00000012;
+}
+
+.card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    display: block;
+}
+
+.card-body {
+    padding: 24px;
+}
+
+.card h3 {
+    font-size: 32px;
+    margin: 4px 0 10px;
+}
+
+.card p {
+    font-size: 14px;
+}
+
+.number {
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--wine);
+    font-weight: 700;
+}
+
+/* INTERACTIVE PROCESS */
+
+.tabs {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 30px;
+}
+
+.tab {
+    padding: 12px 22px;
+    border: 1px solid var(--line);
+    border-radius: 30px;
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 14px;
+}
+
+.tab.active {
+    background: #672d40;
+    color: white;
+    border-color: #672d40;
+}
+
+.tab-panel {
+    max-width: 800px;
+    margin: auto;
+    padding: 35px;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    background: var(--surface);
+    text-align: center;
+}
+
+.tab-panel h3 {
+    font-size: 36px;
+    margin: 10px 0;
+}
+
+/* COMPARISON */
+
+.compare-section {
+    background: var(--rose);
+}
+
+.compare {
+    max-width: 800px;
+    height: 380px;
+    margin: auto;
+    position: relative;
+    overflow: hidden;
+    border-radius: 18px;
+    background: #b6a49c;
+}
+
+.compare img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    position: absolute;
+    inset: 0;
+}
+
+.before {
+    position: absolute;
+    inset: 0;
+    clip-path: inset(0 50% 0 0);
+}
+
+.before img {
+    filter: sepia(.9) saturate(.4) brightness(.8);
+}
+
+.compare-line {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    height: 100%;
+    width: 3px;
+    background: white;
+    pointer-events: none;
+}
+
+.compare-line::after {
+    content: "↔";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: white;
+    color: #672d40;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 23px;
+}
+
+.compare input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: ew-resize;
+}
+
+.tag {
+    position: absolute;
+    top: 15px;
+    padding: 6px 15px;
+    border-radius: 20px;
+    background: #382a2d;
+    color: white;
+    font-size: 12px;
+    pointer-events: none;
+}
+
+.left { left: 15px; }
+.right { right: 15px; }
+
+.small-note {
+    font-size: 12px;
+    text-align: center;
+    margin-top: 14px;
+}
+
+/* BENEFITS */
+
+.benefit-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+
+.benefit {
+    padding: 25px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--surface);
+}
+
+.benefit h3 {
+    font-size: 27px;
+    margin: 5px 0;
+}
+
+/* FAQ */
+
+.faq {
+    max-width: 850px;
+    margin: auto;
+}
+
+details {
+    border-bottom: 1px solid var(--line);
+    padding: 18px 0;
+}
+
+summary {
+    cursor: pointer;
+    font-weight: 600;
+}
+
+details p {
+    margin-top: 12px;
+    font-size: 15px;
+}
+
+/* FOOTER */
+
+footer {
+    background: #482632;
+    color: #f8f4ed;
+    padding: 45px 8%;
+    text-align: center;
+}
+
+footer .logo {
+    color: #f0c9cf;
+    font-size: 48px;
+}
+
+footer p {
+    color: #e3cdd3;
+    font-size: 13px;
+    margin: 10px 0;
+}
+
+.back-top {
+    display: inline-block;
+    border: 1px solid #c59ca9;
+    padding: 8px 20px;
+    border-radius: 25px;
+    margin-top: 15px;
+    font-size: 12px;
+}
+
+@media(max-width: 800px) {
+    nav {
+        flex-wrap: wrap;
+        gap: 12px;
+        padding: 12px 5%;
+    }
+
+    .nav-links {
+        gap: 12px;
+        flex-wrap: wrap;
+    }
+
+    .nav-links a {
+        font-size: 11px;
+    }
+
+    .about, .cards, .benefit-grid {
+        grid-template-columns: 1fr;
+    }
+
+    section {
+        padding: 50px 6%;
+    }
+
+    .hero {
+        min-height: 65vh;
+        padding: 50px 6%;
+    }
+
+    .hero h1 {
+        letter-spacing: -2px;
+    }
+
+    .about-photo img {
+        height: 300px;
+    }
+
+    .compare {
+        height: 260px;
+    }
+}
+</style>
+</head>
+
+<body id="top">
+
+<nav>
+    <a href="#top" class="logo">Flora.</a>
+
+    <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#ingredients">Ingredients</a>
+        <a href="#process">Process</a>
+        <a href="#benefits">Benefits</a>
+        <a href="#faq">FAQ</a>
+
+        <button class="theme-btn"
+        onclick="toggleTheme()"
+        aria-label="Toggle dark mode">☾</button>
+    </div>
+</nav>
+
+<!-- HERO -->
+
+<div class="hero">
+    <div class="hero-content">
+        <div class="eyebrow">
+            The Botanical Journal
+        </div>
+
+        <h1>Flower<br>
+            <em>Preservative</em>
+        </h1>
+
+        <p>
+            The science behind keeping cut flowers
+            fresh, vibrant and beautiful for longer.
+        </p>
+
+        <a href="#about" class="btn">
+            Explore the science →
+        </a>
+    </div>
+
+    <div class="hero-caption">
+        Botanical Science / Vol. 01
+    </div>
+</div>
+
+<!-- ABOUT -->
+
+<section id="about" class="about">
+
+    <div class="about-photo">
+        <img
+        src="https://images.unsplash.com/photo-1526047932273-341f2a7631f9?w=900&q=85"
+        alt="Fresh floral arrangement">
+
+        <div class="photo-note">
+            The beauty of fresh blooms
+        </div>
+    </div>
+
+    <div>
+        <div class="label">01 / Introduction</div>
+
+        <h2>What is a flower preservative?</h2>
+
+        <p>
+            A flower preservative is a specially
+            formulated solution used to extend
+            the vase life of cut flowers.
+        </p>
+
+        <br>
+
+        <p>
+            It provides nutrients, helps flowers
+            absorb water and controls microbial
+            growth that can cause early wilting.
+        </p>
+
+        <div class="quote">
+            Preserving freshness through
+            botanical science.
+        </div>
+    </div>
+
+</section>
+
+<!-- INGREDIENTS -->
+
+<section id="ingredients" class="ingredients">
+
+    <div class="section-heading">
+        <div class="label">02 / Composition</div>
+        <h2>Inside the formula</h2>
+        <p>
+            Three essential components of
+            a typical flower preservative.
+        </p>
+    </div>
+
+    <div class="cards">
+
+        <article class="card">
+            <img
+            src="https://images.unsplash.com/photo-1581441363689-1f3c3c414635?w=700&q=80"
+            alt="Sugar ingredient">
+
+            <div class="card-body">
+                <div class="number">INGREDIENT 01</div>
+                <h3>Sugar</h3>
+                <p>
+                    Provides energy to cut flowers
+                    and supports continued blooming.
+                </p>
+            </div>
+        </article>
+
+        <article class="card">
+            <img
+            src="https://images.unsplash.com/photo-1592321675776-4b6d6f0c4f32?w=700&q=80"
+            alt="Citrus ingredient">
+
+            <div class="card-body">
+                <div class="number">INGREDIENT 02</div>
+                <h3>Citric Acid</h3>
+                <p>
+                    Helps maintain suitable acidity
+                    and supports water absorption.
+                </p>
+            </div>
+        </article>
+
+        <article class="card">
+            <img
+            src="https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?w=700&q=80"
+            alt="Laboratory glassware">
+
+            <div class="card-body">
+                <div class="number">INGREDIENT 03</div>
+                <h3>Biocide</h3>
+                <p>
+                    Helps control microbial growth
+                    in the vase solution.
+                </p>
+            </div>
+        </article>
+
+    </div>
+</section>
+
+<!-- PROCESS -->
+
+<section id="process">
+
+    <div class="section-heading">
+        <div class="label">03 / Method</div>
+        <h2>How it works</h2>
+        <p>Select each step to learn more.</p>
+    </div>
+
+    <div class="tabs">
+        <button class="tab active"
+        onclick="showStep(0,this)">01. Prepare</button>
+
+        <button class="tab"
+        onclick="showStep(1,this)">02. Add</button>
+
+        <button class="tab"
+        onclick="showStep(2,this)">03. Maintain</button>
+    </div>
+
+    <div class="tab-panel">
+        <div class="label" id="stepLabel">
+            Step 01
+        </div>
+
+        <h3 id="stepTitle">Prepare the flowers</h3>
+
+        <p id="stepText">
+            Clean the vase, trim the stems
+            and remove leaves that would
+            sit below the waterline.
+        </p>
+    </div>
+
+</section>
+
+<!-- COMPARISON -->
+
+<section class="compare-section">
+
+    <div class="section-heading">
+        <div class="label">04 / Visual comparison</div>
+        <h2>Freshness matters</h2>
+        <p>
+            Drag the slider to explore
+            an illustrative comparison.
+        </p>
+    </div>
+
+    <div class="compare">
+
+        <img
+        src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=1200&q=85"
+        alt="Fresh flowers">
+
+        <div class="before">
+            <img
+            src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=1200&q=85"
+            alt="Colour-adjusted illustration">
+        </div>
+
+        <div class="compare-line"></div>
+
+        <span class="tag left">Before</span>
+        <span class="tag right">After</span>
+
+        <input type="range"
+        min="0" max="100" value="50"
+        aria-label="Compare flower appearance"
+        oninput="compareFlowers(this.value)">
+    </div>
+
+    <p class="small-note">
+        Illustrative colour effect, not experimental data.
+    </p>
+
+</section>
+
+<!-- BENEFITS -->
+
+<section id="benefits">
+
+    <div class="section-heading">
+        <div class="label">05 / Advantages</div>
+        <h2>Benefits of preservation</h2>
+    </div>
+
+    <div class="benefit-grid">
+
+        <div class="benefit">
+            <div class="number">01</div>
+            <h3>Longer vase life</h3>
+            <p>Helps flowers stay fresh for longer.</p>
+        </div>
+
+        <div class="benefit">
+            <div class="number">02</div>
+            <h3>Natural colour</h3>
+            <p>Helps maintain the appearance of blooms.</p>
+        </div>
+
+        <div class="benefit">
+            <div class="number">03</div>
+            <h3>Water absorption</h3>
+            <p>Supports hydration of cut flowers.</p>
+        </div>
+
+        <div class="benefit">
+            <div class="number">04</div>
+            <h3>Microbial control</h3>
+            <p>Reduces harmful microbial growth.</p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- FAQ -->
+
+<section id="faq">
+
+    <div class="faq">
+
+        <div class="label">06 / Questions</div>
+        <h2>Frequently asked questions</h2>
+
+        <details>
+            <summary>
+                What is the purpose of a preservative?
+            </summary>
+            <p>
+                To help extend the freshness
+                and vase life of cut flowers.
+            </p>
+        </details>
+
+        <details>
+            <summary>
+                Can all flowers use the same formula?
+            </summary>
+            <p>
+                Different flower species may
+                require different formulations.
+                Follow the product instructions.
+            </p>
+        </details>
+
+        <details>
+            <summary>
+                Does a preservative replace water?
+            </summary>
+            <p>
+                No. Most commercial flower
+                preservatives are diluted in
+                water according to their labels.
+            </p>
+        </details>
+
+        <details>
+            <summary>
+                How should flowers be maintained?
+            </summary>
+            <p>
+                Keep the vase clean, monitor
+                water levels and avoid excessive
+                heat and direct sunlight.
+            </p>
+        </details>
+
+    </div>
+</section>
+
+<footer>
+    <div class="logo">Flora.</div>
+    <p> All Rights Reserved</p>
+    <a href="#top" class="back-top">Back to top ↑</a>
+</footer>
+
+<script>
+function toggleTheme() {
+    document.body.classList.toggle("dark");
+
+    const dark = document.body.classList.contains("dark");
+
+    document.querySelector(".theme-btn").textContent =
+        dark ? "☀" : "☾";
+}
+
+const steps = [
+    {
+        title: "Prepare the flowers",
+        text: "Clean the vase, trim the stems and remove leaves that would sit below the waterline."
+    },
+    {
+        title: "Add the preservative",
+        text: "Mix a commercial flower preservative with water according to the product instructions."
+    },
+    {
+        title: "Maintain freshness",
+        text: "Place the flowers in a cool location. Check the water level and refresh the solution as directed."
+    }
+];
+
+function showStep(index, button) {
+    document.getElementById("stepLabel").textContent =
+        "Step 0" + (index + 1);
+
+    document.getElementById("stepTitle").textContent =
+        steps[index].title;
+
+    document.getElementById("stepText").textContent =
+        steps[index].text;
+
+    document.querySelectorAll(".tab").forEach(tab => {
+        tab.classList.remove("active");
+    });
+
+    button.classList.add("active");
+}
+
+function compareFlowers(value) {
+    document.querySelector(".before").style.clipPath =
+        "inset(0 " + (100 - value) + "% 0 0)";
+
+    document.querySelector(".compare-line").style.left =
+        value + "%";
+}
+</script>
+
+</body>
+</html>
